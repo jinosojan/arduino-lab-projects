@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Room Monitoring System — Six Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --bg2: #0f1218;
+      --bg3: #161b24;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8eaf0;
+      --muted: #7a8090;
+      --accent1: #00e5ff;
+      --accent2: #ff3d71;
+      --accent3: #ffdd57;
+      --accent4: #36f7a0;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; background: rgba(10,12,16,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--accent1); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-family: var(--mono); letter-spacing: 0.05em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent1); }
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; overflow: hidden; z-index: 1; }
+    .hero::after { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid var(--accent1); border-radius: 100px; font-family: var(--mono); font-size: 11px; color: var(--accent1); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 32px; animation: fadeUp 0.6s ease both; }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); animation: pulse 1.5s ease infinite; }
+    .hero h1 { font-family: var(--mono); font-size: clamp(42px, 8vw, 88px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; animation: fadeUp 0.6s 0.1s ease both; }
+    .hero h1 .line1 { display: block; color: var(--text); }
+    .hero h1 .line2 { display: block; background: linear-gradient(90deg, var(--accent1), var(--accent4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { max-width: 580px; color: var(--muted); font-size: 17px; margin-bottom: 48px; animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-cards { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.6s 0.3s ease both; }
+    .task-pill { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); font-family: var(--mono); font-size: 12px; color: var(--muted); cursor: pointer; text-decoration: none; transition: all 0.2s; }
+    .task-pill:hover { border-color: var(--accent1); color: var(--accent1); transform: translateY(-2px); }
+    .task-pill .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; animation: fadeUp 0.6s 0.5s ease both; }
+    .scroll-hint .arrow { animation: bounce 1.8s ease infinite; }
+    section { position: relative; z-index: 1; padding: 100px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section-tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent1); margin-bottom: 12px; }
+    .section-title { font-family: var(--mono); font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.1; margin-bottom: 16px; }
+    .section-desc { color: var(--muted); max-width: 520px; font-size: 16px; margin-bottom: 56px; }
+    .tasks-grid { display: grid; gap: 2px; }
+    .task-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 32px; transition: border-color 0.3s; }
+    .task-block:hover { border-color: rgba(255,255,255,0.15); }
+    .task-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; padding: 28px 32px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; }
+    .task-num { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+    .task-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .task-title-area { display: flex; flex-direction: column; gap: 4px; }
+    .task-title { font-family: var(--mono); font-size: 19px; font-weight: 700; }
+    .task-subtitle { font-size: 13px; color: var(--muted); }
+    .task-toggle { font-family: var(--mono); font-size: 20px; color: var(--muted); transition: transform 0.3s; line-height: 1; }
+    .task-block.open .task-toggle { transform: rotate(45deg); }
+    .task-body { display: none; padding: 32px; gap: 32px; }
+    .task-block.open .task-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    @media (max-width: 768px) { .task-block.open .task-body { grid-template-columns: 1fr; } }
+    .info-panel { display: flex; flex-direction: column; gap: 24px; }
+    .info-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 5px 12px; border-radius: 100px; font-family: var(--mono); font-size: 11px; border: 1px solid var(--border); color: var(--muted); }
+    .use-case { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .use-case::before { content: '→'; color: var(--accent4); flex-shrink: 0; }
+    .code-wrap { background: #080b10; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .code-dots { display: flex; gap: 6px; }
+    .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .code-filename { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .copy-btn { font-family: var(--mono); font-size: 10px; color: var(--muted); background: none; border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+    .copy-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+    pre { padding: 20px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.7; color: #abb2bf; max-height: 340px; }
+    .kw { color: #c678dd; } .fn { color: #61afef; } .str { color: #98c379; } .num { color: #d19a66; } .cm { color: #5c6370; font-style: italic; } .pp { color: #e06c75; } .type { color: #e5c07b; }
+    .sim-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sim-tabs { display: flex; gap: 4px; margin-bottom: 24px; overflow-x: auto; padding-bottom: 4px; }
+    .sim-tab { flex-shrink: 0; padding: 10px 20px; border-radius: 8px; font-family: var(--mono); font-size: 12px; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--muted); transition: all 0.2s; }
+    .sim-tab:hover, .sim-tab.active { background: var(--bg3); border-color: var(--accent1); color: var(--accent1); }
+    .sim-frame-wrap { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #1a1f2e; }
+    .sim-frame-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #0d1117; border-bottom: 1px solid var(--border); }
+    .sim-frame-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .sim-url { flex: 1; font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }
+    .sim-iframe { width: 100%; height: 600px; border: none; display: block; }
+    .open-wokwi-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--bg); background: var(--accent1); transition: opacity 0.2s, transform 0.2s; }
+    .open-wokwi-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .wiring-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; margin-top: 8px; }
+    .wiring-table th { text-align: left; padding: 10px 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--muted); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .wiring-table td { padding: 10px 14px; border: 1px solid var(--border); color: var(--text); }
+    .wiring-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .pin-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .about-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .about-card-icon { font-size: 28px; margin-bottom: 12px; }
+    .about-card h3 { font-family: var(--mono); font-size: 14px; margin-bottom: 8px; }
+    .about-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 40px 32px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent1); text-decoration: none; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 640px) { nav { padding: 0 20px; } .nav-links { display: none; } .task-header { padding: 20px; gap: 12px; } .task-body { padding: 20px; } pre { font-size: 11px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🏥 HOSPITAL_LAB</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tasks">Tasks</a></li>
+    <li><a href="#simulation">Simulate</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span></span>Hospital Room Monitoring System</div>
+  <h1>
+    <span class="line1">Hospital Room</span>
+    <span class="line2">Monitor System.</span>
+  </h1>
+  <p class="hero-sub">Six Arduino Uno projects simulating a complete hospital monitoring system — patient call, drip control, temperature, emergency alarms, vital signs and light sensing.</p>
+  <div class="hero-cards">
+    <a href="#task1" class="task-pill"><span class="dot" style="background:#ff3d71"></span>Patient Call</a>
+    <a href="#task2" class="task-pill"><span class="dot" style="background:#00e5ff"></span>Drip Controller</a>
+    <a href="#task3" class="task-pill"><span class="dot" style="background:#ffdd57"></span>Room Temp</a>
+    <a href="#task4" class="task-pill"><span class="dot" style="background:#36f7a0"></span>Emergency Alarm</a>
+    <a href="#task5" class="task-pill"><span class="dot" style="background:#c084fc"></span>Vital Signs</a>
+    <a href="#task6" class="task-pill"><span class="dot" style="background:#fb923c"></span>Light Sensor</a>
+  </div>
+  <div class="scroll-hint"><span>scroll</span><span class="arrow">↓</span></div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-tag reveal">Overview</p>
+    <h2 class="section-title reveal">What you'll learn</h2>
+    <p class="section-desc reveal">Six projects covering the core building blocks of embedded systems and IoT — from basic digital output all the way to environmental sensing.</p>
+    <div class="about-grid">
+      <div class="about-card reveal"><div class="about-card-icon">💡</div><h3>digitalWrite & LCD</h3><p>Control digital pins and display status on a 16x2 LCD screen.</p></div>
+      <div class="about-card reveal"><div class="about-card-icon">📈</div><h3>analogRead & analogWrite</h3><p>Read sensor values and output PWM to control devices smoothly.</p></div>
+      <div class="about-card reveal"><div class="about-card-icon">🔘</div><h3>ON/OFF Button Control</h3><p>Handle push-button input with debounce logic and ON/OFF state machines.</p></div>
+      <div class="about-card reveal"><div class="about-card-icon">🔊</div><h3>tone() & Buzzer Alerts</h3><p>Generate alert sounds and melodies using a passive buzzer.</p></div>
+      <div class="about-card reveal"><div class="about-card-icon">🌡️</div><h3>Sensor Reading</h3><p>Read LDR light sensors and potentiometers to monitor environment.</p></div>
+      <div class="about-card reveal"><div class="about-card-icon">🏥</div><h3>Real Hospital System</h3><p>All 6 tasks combine into one complete hospital room monitoring solution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tasks">
+  <div class="container">
+    <p class="section-tag reveal">Projects</p>
+    <h2 class="section-title reveal">All Six Tasks</h2>
+    <p class="section-desc reveal">Click each task to expand the wiring, code, and real-life context.</p>
+    <div class="tasks-grid">
+
+      <!-- TASK 1 -->
+      <div class="task-block" id="task1">
+        <div class="task-header" onclick="toggleTask('task1')">
+          <div><div class="task-num">TASK 01</div><div class="task-icon" style="background:rgba(255,61,113,0.12);color:#ff3d71;font-size:26px;margin-top:6px">🚨</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#ff3d71">Hospital Bed Patient Call System</div>
+            <div class="task-subtitle">Basic Output Control — digitalWrite, LCD, Buzzer, 10 Beds</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group">
+                <span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">Green LED</span><span class="pill">Yellow LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Passive Buzzer</span><span class="pill">Push Button</span><span class="pill">Breadboard</span>
+              </div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(255,61,113,0.15);color:#ff3d71">Pin 2</span></td><td>Push Button</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(54,247,160,0.15);color:#36f7a0">Pin 3</span></td><td>220Ω → Green LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,221,87,0.15);color:#ffdd57">Pin 4</span></td><td>220Ω → Yellow LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,61,113,0.15);color:#ff3d71">Pin 5</span></td><td>220Ω → Red LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pin 6</span></td><td>Buzzer (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All LED (−), Buzzer (−), Button, LCD</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">10-bed hospital ward patient call panel</div>
+              <div class="use-case">Patient presses button to request food, nurse or emergency</div>
+              <div class="use-case">LCD shows bed number and request type</div>
+              <div class="use-case">Buzzer alerts nursing station immediately</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task1_patient_call.ino</span><button class="copy-btn" onclick="copyCode('code1')">copy</button></div>
+            <pre id="code1"><span class="cm">// Task 1 — Hospital Bed Patient Call System</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> BTN_PIN=<span class="num">2</span>, LED_G=<span class="num">3</span>, LED_Y=<span class="num">4</span>, LED_R=<span class="num">5</span>, BUZZ=<span class="num">6</span>;
+<span class="kw">const int</span> BED_NUMBER=<span class="num">1</span>;
+<span class="kw">int</span> state=<span class="num">0</span>; <span class="kw">bool</span> lastBtn=HIGH;
+<span class="kw">unsigned long</span> lastDebounce=<span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">allOff</span>(){ <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_Y,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); <span class="fn">noTone</span>(BUZZ); }
+<span class="kw">void</span> <span class="fn">setRequest</span>(<span class="kw">int</span> s){
+  <span class="fn">allOff</span>(); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"BED "</span>+String(BED_NUMBER));
+  <span class="kw">switch</span>(s){
+    <span class="kw">case</span> <span class="num">0</span>: lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"No Request"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">1</span>: <span class="fn">digitalWrite</span>(LED_G,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">1000</span>,<span class="num">200</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Food Request"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">2</span>: <span class="fn">digitalWrite</span>(LED_G,HIGH); <span class="fn">digitalWrite</span>(LED_Y,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">400</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Nurse Call"</span>); <span class="kw">break</span>;
+    <span class="kw">case</span> <span class="num">3</span>: <span class="fn">digitalWrite</span>(LED_G,HIGH); <span class="fn">digitalWrite</span>(LED_Y,HIGH); <span class="fn">digitalWrite</span>(LED_R,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">2000</span>,<span class="num">800</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"EMERGENCY!!!"</span>); <span class="kw">break</span>;
+  }
+}
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(BTN_PIN,INPUT_PULLUP); <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_Y,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); <span class="fn">setRequest</span>(<span class="num">0</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){ <span class="kw">bool</span> btn=<span class="fn">digitalRead</span>(BTN_PIN); <span class="kw">if</span>(btn==LOW&&lastBtn==HIGH&&<span class="fn">millis</span>()-lastDebounce><span class="num">50</span>){ state=(state+<span class="num">1</span>)%<span class="num">4</span>; <span class="fn">setRequest</span>(state); lastDebounce=<span class="fn">millis</span>(); } lastBtn=btn; }</pre>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- TASK 2 -->
+      <div class="task-block" id="task2">
+        <div class="task-header" onclick="toggleTask('task2')">
+          <div><div class="task-num">TASK 02</div><div class="task-icon" style="background:rgba(0,229,255,0.1);color:#00e5ff;font-size:26px;margin-top:6px">💊</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#00e5ff">Medicine Drip Rate Controller</div>
+            <div class="task-subtitle">Variable Control — analogRead, analogWrite, LCD, Buzzer alerts</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group"><span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">Potentiometer</span><span class="pill">Green LED</span><span class="pill">Yellow LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Passive Buzzer</span><span class="pill">Push Button</span><span class="pill">Breadboard</span></div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A0</span></td><td>Potentiometer wiper</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(54,247,160,0.15);color:#36f7a0">Pin 3</span></td><td>220Ω → Green LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,221,87,0.15);color:#ffdd57">Pin 4</span></td><td>220Ω → Yellow LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,61,113,0.15);color:#ff3d71">Pin 5</span></td><td>220Ω → Red LED (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pin 6</span></td><td>Buzzer (+)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All components (−)</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">Hospital IV drip rate monitor and controller</div>
+              <div class="use-case">Buzzer alerts when drip is too fast or too slow</div>
+              <div class="use-case">LCD shows live drops per minute and status</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task2_drip_controller.ino</span><button class="copy-btn" onclick="copyCode('code2')">copy</button></div>
+            <pre id="code2"><span class="cm">// Task 2 — Medicine Drip Rate Controller</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> POT=A0, LED_G=<span class="num">3</span>, LED_Y=<span class="num">4</span>, LED_R=<span class="num">5</span>, BUZZ=<span class="num">6</span>, BTN=<span class="num">2</span>;
+<span class="kw">bool</span> muted=<span class="kw">false</span>, lastBtn=HIGH;
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_Y,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); <span class="fn">pinMode</span>(BTN,INPUT_PULLUP); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){
+  <span class="kw">bool</span> btn=<span class="fn">digitalRead</span>(BTN); <span class="kw">if</span>(btn==LOW&&lastBtn==HIGH){ muted=!muted; } lastBtn=btn;
+  <span class="kw">int</span> rate=<span class="fn">map</span>(<span class="fn">analogRead</span>(POT),<span class="num">0</span>,<span class="num">1023</span>,<span class="num">0</span>,<span class="num">200</span>);
+  <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_Y,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); <span class="fn">noTone</span>(BUZZ);
+  String status;
+  <span class="kw">if</span>(rate&lt;<span class="num">20</span>){ <span class="fn">digitalWrite</span>(LED_R,HIGH); status=<span class="str">"TOO SLOW"</span>; <span class="kw">if</span>(!muted)<span class="fn">tone</span>(BUZZ,<span class="num">500</span>,<span class="num">300</span>); }
+  <span class="kw">else if</span>(rate&lt;=<span class="num">80</span>){ <span class="fn">digitalWrite</span>(LED_G,HIGH); status=<span class="str">"NORMAL  "</span>; }
+  <span class="kw">else if</span>(rate&lt;=<span class="num">140</span>){ <span class="fn">digitalWrite</span>(LED_Y,HIGH); status=<span class="str">"WARNING "</span>; <span class="kw">if</span>(!muted)<span class="fn">tone</span>(BUZZ,<span class="num">1000</span>,<span class="num">200</span>); }
+  <span class="kw">else</span>{ <span class="fn">digitalWrite</span>(LED_R,HIGH); status=<span class="str">"TOO FAST"</span>; <span class="kw">if</span>(!muted)<span class="fn">tone</span>(BUZZ,<span class="num">2000</span>,<span class="num">400</span>); }
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"Rate:"</span>); lcd.<span class="fn">print</span>(rate); lcd.<span class="fn">print</span>(<span class="str">" drops/min"</span>);
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Status:"</span>); lcd.<span class="fn">print</span>(status);
+  <span class="fn">delay</span>(<span class="num">300</span>);
+}</pre>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- TASK 3 -->
+      <div class="task-block" id="task3">
+        <div class="task-header" onclick="toggleTask('task3')">
+          <div><div class="task-num">TASK 03</div><div class="task-icon" style="background:rgba(255,221,87,0.1);color:#ffdd57;font-size:26px;margin-top:6px">🌡️</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#ffdd57">Patient Room Temperature Control</div>
+            <div class="task-subtitle">User Interaction — ON/OFF buttons, LCD, temp monitoring</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group"><span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">ON Button (Green)</span><span class="pill">OFF Button (Red)</span><span class="pill">Potentiometer</span><span class="pill">Blue LED</span><span class="pill">Green LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Buzzer</span><span class="pill">Breadboard</span></div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(54,247,160,0.15);color:#36f7a0">Pin 2</span></td><td>Green Button (ON)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,61,113,0.15);color:#ff3d71">Pin 3</span></td><td>Red Button (OFF)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A0</span></td><td>Potentiometer (temp sensor)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All components (−)</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">Hospital room AC control panel</div>
+              <div class="use-case">Green LED = normal temp, Red LED = too hot</div>
+              <div class="use-case">ON/OFF buttons control the monitoring system</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task3_temp_control.ino</span><button class="copy-btn" onclick="copyCode('code3')">copy</button></div>
+            <pre id="code3"><span class="cm">// Task 3 — Patient Room Temperature Control</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> BTN_ON=<span class="num">2</span>, BTN_OFF=<span class="num">3</span>, POT=A0, LED_B=<span class="num">4</span>, LED_G=<span class="num">5</span>, LED_R=<span class="num">6</span>, BUZZ=<span class="num">7</span>;
+<span class="kw">bool</span> systemOn=<span class="kw">false</span>, lastOn=HIGH, lastOff=HIGH;
+<span class="kw">unsigned long</span> debOn=<span class="num">0</span>, debOff=<span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">allOff</span>(){ <span class="fn">digitalWrite</span>(LED_B,LOW); <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); }
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(BTN_ON,INPUT_PULLUP); <span class="fn">pinMode</span>(BTN_OFF,INPUT_PULLUP); <span class="fn">pinMode</span>(LED_B,OUTPUT); <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){
+  <span class="kw">bool</span> on=<span class="fn">digitalRead</span>(BTN_ON); <span class="kw">if</span>(on==LOW&&lastOn==HIGH&&<span class="fn">millis</span>()-debOn><span class="num">50</span>){ systemOn=<span class="kw">true</span>; <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">150</span>); lcd.<span class="fn">clear</span>(); debOn=<span class="fn">millis</span>(); } lastOn=on;
+  <span class="kw">bool</span> off=<span class="fn">digitalRead</span>(BTN_OFF); <span class="kw">if</span>(off==LOW&&lastOff==HIGH&&<span class="fn">millis</span>()-debOff><span class="num">50</span>){ systemOn=<span class="kw">false</span>; <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); debOff=<span class="fn">millis</span>(); } lastOff=off;
+  <span class="kw">if</span>(!systemOn) <span class="kw">return</span>;
+  <span class="kw">int</span> temp=<span class="fn">map</span>(<span class="fn">analogRead</span>(POT),<span class="num">0</span>,<span class="num">1023</span>,<span class="num">15</span>,<span class="num">40</span>); <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ);
+  String s; <span class="kw">if</span>(temp&lt;=<span class="num">18</span>){ <span class="fn">digitalWrite</span>(LED_B,HIGH); s=<span class="str">"COLD"</span>; } <span class="kw">else if</span>(temp&lt;=<span class="num">26</span>){ <span class="fn">digitalWrite</span>(LED_G,HIGH); s=<span class="str">"NORM"</span>; } <span class="kw">else</span>{ <span class="fn">digitalWrite</span>(LED_R,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">1000</span>,<span class="num">200</span>); s=<span class="str">"HOT!"</span>; }
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"Temp:"</span>); lcd.<span class="fn">print</span>(temp); lcd.<span class="fn">print</span>((<span class="kw">char</span>)<span class="num">223</span>); lcd.<span class="fn">print</span>(<span class="str">"C     "</span>);
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Status: "</span>); lcd.<span class="fn">print</span>(s); <span class="fn">delay</span>(<span class="num">300</span>);
+}</pre>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- TASK 4 -->
+      <div class="task-block" id="task4">
+        <div class="task-header" onclick="toggleTask('task4')">
+          <div><div class="task-num">TASK 04</div><div class="task-icon" style="background:rgba(54,247,160,0.1);color:#36f7a0;font-size:26px;margin-top:6px">🚨</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#36f7a0">Emergency Room Alarm System</div>
+            <div class="task-subtitle">Alert System — ON/OFF buttons, tone(), LED flash, LCD</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group"><span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">ON Button (Green)</span><span class="pill">OFF Button (Red)</span><span class="pill">Potentiometer</span><span class="pill">Green LED</span><span class="pill">Yellow LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Buzzer</span><span class="pill">Breadboard</span></div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(54,247,160,0.15);color:#36f7a0">Pin 2</span></td><td>Green Button (ON / Trigger alarm)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,61,113,0.15);color:#ff3d71">Pin 3</span></td><td>Red Button (OFF / Clear alarm)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A0</span></td><td>Potentiometer (sensitivity)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All components (−)</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">Hospital emergency alarm — press green to trigger</div>
+              <div class="use-case">All 3 LEDs flash + buzzer sounds 3 beeps</div>
+              <div class="use-case">Press red button to clear the alarm</div>
+              <div class="use-case">Yellow LED blinks as standby indicator</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task4_emergency_alarm.ino</span><button class="copy-btn" onclick="copyCode('code4')">copy</button></div>
+            <pre id="code4"><span class="cm">// Task 4 — Emergency Room Alarm System</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> BTN_ON=<span class="num">2</span>, BTN_OFF=<span class="num">3</span>, POT=A0, LED_G=<span class="num">4</span>, LED_Y=<span class="num">5</span>, LED_R=<span class="num">6</span>, BUZZ=<span class="num">7</span>;
+<span class="kw">bool</span> systemOn=<span class="kw">false</span>, alarmOn=<span class="kw">false</span>, lastOn=HIGH, lastOff=HIGH;
+<span class="kw">unsigned long</span> debOn=<span class="num">0</span>, debOff=<span class="num">0</span>, lastBlink=<span class="num">0</span>; <span class="kw">bool</span> blinkState=<span class="kw">false</span>;
+<span class="kw">void</span> <span class="fn">allOff</span>(){ <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_Y,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); }
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(BTN_ON,INPUT_PULLUP); <span class="fn">pinMode</span>(BTN_OFF,INPUT_PULLUP); <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_Y,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){
+  <span class="kw">bool</span> on=<span class="fn">digitalRead</span>(BTN_ON); <span class="kw">if</span>(on==LOW&&lastOn==HIGH&&<span class="fn">millis</span>()-debOn><span class="num">300</span>){ <span class="kw">if</span>(!systemOn){ systemOn=<span class="kw">true</span>; <span class="fn">allOff</span>(); <span class="fn">digitalWrite</span>(LED_G,HIGH); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: ON"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON=ALARM"</span>); <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">150</span>); } <span class="kw">else if</span>(!alarmOn){ alarmOn=<span class="kw">true</span>; <span class="fn">allOff</span>(); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"!!! EMERGENCY"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"CALL DOCTOR!"</span>); <span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>;i<<span class="num">3</span>;i++){ <span class="fn">digitalWrite</span>(LED_R,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">880</span>,<span class="num">200</span>); <span class="fn">delay</span>(<span class="num">300</span>); <span class="fn">digitalWrite</span>(LED_R,LOW); <span class="fn">noTone</span>(BUZZ); <span class="fn">delay</span>(<span class="num">100</span>); } } debOn=<span class="fn">millis</span>(); } lastOn=on;
+  <span class="kw">bool</span> off=<span class="fn">digitalRead</span>(BTN_OFF); <span class="kw">if</span>(off==LOW&&lastOff==HIGH&&<span class="fn">millis</span>()-debOff><span class="num">300</span>){ <span class="kw">if</span>(alarmOn){ alarmOn=<span class="kw">false</span>; <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); <span class="fn">digitalWrite</span>(LED_G,HIGH); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"ALARM CLEARED"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"System Normal"</span>); } <span class="kw">else if</span>(systemOn){ systemOn=<span class="kw">false</span>; <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); } debOff=<span class="fn">millis</span>(); } lastOff=off;
+  <span class="kw">if</span>(systemOn&&!alarmOn&&<span class="fn">millis</span>()-lastBlink><span class="num">800</span>){ blinkState=!blinkState; <span class="fn">digitalWrite</span>(LED_Y,blinkState); lastBlink=<span class="fn">millis</span>(); }
+}</pre>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- TASK 5 -->
+      <div class="task-block" id="task5">
+        <div class="task-header" onclick="toggleTask('task5')">
+          <div><div class="task-num">TASK 05</div><div class="task-icon" style="background:rgba(192,132,252,0.12);color:#c084fc;font-size:26px;margin-top:6px">🖥️</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#c084fc">Patient Vital Signs Display</div>
+            <div class="task-subtitle">Display System — ON/OFF buttons, LCD, HR, SpO2, Temperature</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group"><span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">ON Button (Green)</span><span class="pill">OFF Button (Red)</span><span class="pill">Potentiometer</span><span class="pill">Green LED</span><span class="pill">Yellow LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Buzzer</span><span class="pill">Breadboard</span></div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(192,132,252,0.15);color:#c084fc">Pin 2</span></td><td>Green Button (ON)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(192,132,252,0.15);color:#c084fc">Pin 3</span></td><td>Red Button (OFF)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A0</span></td><td>Potentiometer (simulates vitals)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(192,132,252,0.15);color:#c084fc">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All components (−)</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">Hospital bedside vital signs monitor</div>
+              <div class="use-case">Shows Heart Rate, SpO2 and Temperature on LCD</div>
+              <div class="use-case">Red LED + buzzer alert on critical values</div>
+              <div class="use-case">ON/OFF buttons control the monitoring system</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task5_vital_signs.ino</span><button class="copy-btn" onclick="copyCode('code5')">copy</button></div>
+            <pre id="code5"><span class="cm">// Task 5 — Patient Vital Signs Monitor</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> BTN_ON=<span class="num">2</span>, BTN_OFF=<span class="num">3</span>, POT=A0, LED_G=<span class="num">4</span>, LED_Y=<span class="num">5</span>, LED_R=<span class="num">6</span>, BUZZ=<span class="num">7</span>;
+<span class="kw">bool</span> systemOn=<span class="kw">false</span>, lastOn=HIGH, lastOff=HIGH;
+<span class="kw">unsigned long</span> debOn=<span class="num">0</span>, debOff=<span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">allOff</span>(){ <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_Y,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); }
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(BTN_ON,INPUT_PULLUP); <span class="fn">pinMode</span>(BTN_OFF,INPUT_PULLUP); <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_Y,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); lcd.<span class="fn">print</span>(<span class="str">"MONITOR: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){
+  <span class="kw">bool</span> on=<span class="fn">digitalRead</span>(BTN_ON); <span class="kw">if</span>(on==LOW&&lastOn==HIGH&&<span class="fn">millis</span>()-debOn><span class="num">50</span>){ systemOn=<span class="kw">true</span>; <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">150</span>); lcd.<span class="fn">clear</span>(); debOn=<span class="fn">millis</span>(); } lastOn=on;
+  <span class="kw">bool</span> off=<span class="fn">digitalRead</span>(BTN_OFF); <span class="kw">if</span>(off==LOW&&lastOff==HIGH&&<span class="fn">millis</span>()-debOff><span class="num">50</span>){ systemOn=<span class="kw">false</span>; <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"MONITOR: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); debOff=<span class="fn">millis</span>(); } lastOff=off;
+  <span class="kw">if</span>(!systemOn) <span class="kw">return</span>;
+  <span class="kw">int</span> pot=<span class="fn">analogRead</span>(POT);
+  <span class="kw">int</span> hr=<span class="fn">map</span>(pot,<span class="num">0</span>,<span class="num">1023</span>,<span class="num">45</span>,<span class="num">130</span>), spo2=<span class="fn">map</span>(pot,<span class="num">0</span>,<span class="num">1023</span>,<span class="num">88</span>,<span class="num">100</span>), temp=<span class="fn">map</span>(pot,<span class="num">0</span>,<span class="num">1023</span>,<span class="num">355</span>,<span class="num">405</span>);
+  <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); String s;
+  <span class="kw">if</span>(hr<<span class="num">50</span>||hr><span class="num">120</span>||spo2<<span class="num">92</span>){ <span class="fn">digitalWrite</span>(LED_R,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">300</span>); s=<span class="str">"CRIT"</span>; }
+  <span class="kw">else if</span>(hr<<span class="num">60</span>||hr><span class="num">100</span>){ <span class="fn">digitalWrite</span>(LED_Y,HIGH); s=<span class="str">"WARN"</span>; }
+  <span class="kw">else</span>{ <span class="fn">digitalWrite</span>(LED_G,HIGH); s=<span class="str">"NORM"</span>; }
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"HR:"</span>); lcd.<span class="fn">print</span>(hr); lcd.<span class="fn">print</span>(<span class="str">" O2:"</span>); lcd.<span class="fn">print</span>(spo2); lcd.<span class="fn">print</span>(<span class="str">"%  "</span>);
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"T:"</span>); lcd.<span class="fn">print</span>(temp/<span class="num">10</span>); lcd.<span class="fn">print</span>(<span class="str">"."</span>); lcd.<span class="fn">print</span>(temp%<span class="num">10</span>); lcd.<span class="fn">print</span>((<span class="kw">char</span>)<span class="num">223</span>); lcd.<span class="fn">print</span>(<span class="str">"C "</span>); lcd.<span class="fn">print</span>(s);
+  <span class="fn">delay</span>(<span class="num">400</span>);
+}</pre>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- TASK 6 -->
+      <div class="task-block" id="task6">
+        <div class="task-header" onclick="toggleTask('task6')">
+          <div><div class="task-num">TASK 06</div><div class="task-icon" style="background:rgba(251,146,60,0.12);color:#fb923c;font-size:26px;margin-top:6px">💡</div></div>
+          <div class="task-title-area">
+            <div class="task-title" style="color:#fb923c">Hospital Room Light & Occupancy Sensor</div>
+            <div class="task-subtitle">Environmental Sensing — LDR sensor, ON/OFF buttons, auto alerts</div>
+          </div>
+          <div class="task-toggle">+</div>
+        </div>
+        <div class="task-body">
+          <div class="info-panel">
+            <div><div class="info-label">Components</div>
+              <div class="pill-group"><span class="pill">Arduino Uno</span><span class="pill">LCD 16x2</span><span class="pill">LDR Sensor</span><span class="pill">ON Button (Green)</span><span class="pill">OFF Button (Red)</span><span class="pill">Potentiometer</span><span class="pill">Green LED</span><span class="pill">Yellow LED</span><span class="pill">Red LED</span><span class="pill">3× 220Ω Resistor</span><span class="pill">Buzzer</span><span class="pill">Breadboard</span></div>
+            </div>
+            <div><div class="info-label">Wiring</div>
+              <table class="wiring-table"><thead><tr><th>Arduino Pin</th><th>Connects To</th></tr></thead><tbody>
+                <tr><td><span class="pin-badge" style="background:rgba(251,146,60,0.15);color:#fb923c">Pin 2</span></td><td>Green Button (ON)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(251,146,60,0.15);color:#fb923c">Pin 3</span></td><td>Red Button (OFF)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A0</span></td><td>LDR sensor (AO pin)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(0,229,255,0.1);color:#00e5ff">A1</span></td><td>Potentiometer (sensitivity)</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(251,146,60,0.15);color:#fb923c">Pins 8–13</span></td><td>LCD RS, E, D4–D7</td></tr>
+                <tr><td><span class="pin-badge" style="background:rgba(255,255,255,0.07);color:#999">GND</span></td><td>All components (−)</td></tr>
+              </tbody></table>
+            </div>
+            <div><div class="info-label">Real-Life Use</div>
+              <div class="use-case">Auto lights in hospital rooms — saves energy</div>
+              <div class="use-case">Alerts when room is too dark for patient safety</div>
+              <div class="use-case">Smart ward management and occupancy detection</div>
+              <div class="use-case">Cover LDR with finger to simulate darkness</div>
+            </div>
+          </div>
+          <div><div class="code-wrap">
+            <div class="code-header"><div class="code-dots"><div class="code-dot" style="background:#ff5f57"></div><div class="code-dot" style="background:#ffbd2e"></div><div class="code-dot" style="background:#28ca41"></div></div><span class="code-filename">task6_light_sensor.ino</span><button class="copy-btn" onclick="copyCode('code6')">copy</button></div>
+            <pre id="code6"><span class="cm">// Task 6 — Hospital Room Light & Occupancy Sensor</span>
+<span class="pp">#include</span> <span class="str">&lt;LiquidCrystal.h&gt;</span>
+LiquidCrystal <span class="fn">lcd</span>(<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>,<span class="num">13</span>);
+<span class="kw">const int</span> BTN_ON=<span class="num">2</span>, BTN_OFF=<span class="num">3</span>, LDR=A0, POT=A1, LED_G=<span class="num">4</span>, LED_Y=<span class="num">5</span>, LED_R=<span class="num">6</span>, BUZZ=<span class="num">7</span>;
+<span class="kw">bool</span> systemOn=<span class="kw">false</span>, lastOn=HIGH, lastOff=HIGH;
+<span class="kw">unsigned long</span> debOn=<span class="num">0</span>, debOff=<span class="num">0</span>;
+<span class="kw">void</span> <span class="fn">allOff</span>(){ <span class="fn">digitalWrite</span>(LED_G,LOW); <span class="fn">digitalWrite</span>(LED_Y,LOW); <span class="fn">digitalWrite</span>(LED_R,LOW); }
+<span class="kw">void</span> <span class="fn">setup</span>(){ <span class="fn">pinMode</span>(BTN_ON,INPUT_PULLUP); <span class="fn">pinMode</span>(BTN_OFF,INPUT_PULLUP); <span class="fn">pinMode</span>(LED_G,OUTPUT); <span class="fn">pinMode</span>(LED_Y,OUTPUT); <span class="fn">pinMode</span>(LED_R,OUTPUT); <span class="fn">pinMode</span>(BUZZ,OUTPUT); lcd.<span class="fn">begin</span>(<span class="num">16</span>,<span class="num">2</span>); <span class="fn">Serial.begin</span>(<span class="num">9600</span>); lcd.<span class="fn">print</span>(<span class="str">" ROOM OCCUPANCY"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">" LIGHT SENSOR  "</span>); <span class="fn">delay</span>(<span class="num">2000</span>); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); }
+<span class="kw">void</span> <span class="fn">loop</span>(){
+  <span class="kw">bool</span> on=<span class="fn">digitalRead</span>(BTN_ON); <span class="kw">if</span>(on==LOW&&lastOn==HIGH&&<span class="fn">millis</span>()-debOn><span class="num">50</span>){ systemOn=<span class="kw">true</span>; <span class="fn">tone</span>(BUZZ,<span class="num">1500</span>,<span class="num">150</span>); <span class="fn">delay</span>(<span class="num">200</span>); <span class="fn">tone</span>(BUZZ,<span class="num">1800</span>,<span class="num">150</span>); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: ON"</span>); debOn=<span class="fn">millis</span>(); } lastOn=on;
+  <span class="kw">bool</span> off=<span class="fn">digitalRead</span>(BTN_OFF); <span class="kw">if</span>(off==LOW&&lastOff==HIGH&&<span class="fn">millis</span>()-debOff><span class="num">50</span>){ systemOn=<span class="kw">false</span>; <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); lcd.<span class="fn">clear</span>(); lcd.<span class="fn">print</span>(<span class="str">"SYSTEM: OFF"</span>); lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"Press ON"</span>); debOff=<span class="fn">millis</span>(); } lastOff=off;
+  <span class="kw">if</span>(!systemOn) <span class="kw">return</span>;
+  <span class="kw">int</span> light=<span class="fn">map</span>(<span class="fn">analogRead</span>(LDR),<span class="num">0</span>,<span class="num">1023</span>,<span class="num">0</span>,<span class="num">100</span>);
+  <span class="kw">int</span> sens=<span class="fn">analogRead</span>(POT);
+  <span class="kw">int</span> darkT=<span class="fn">map</span>(sens,<span class="num">0</span>,<span class="num">1023</span>,<span class="num">10</span>,<span class="num">40</span>), dimT=<span class="fn">map</span>(sens,<span class="num">0</span>,<span class="num">1023</span>,<span class="num">40</span>,<span class="num">70</span>);
+  <span class="fn">allOff</span>(); <span class="fn">noTone</span>(BUZZ); String s, a;
+  <span class="kw">if</span>(light&lt;=darkT){ <span class="fn">digitalWrite</span>(LED_R,HIGH); <span class="fn">tone</span>(BUZZ,<span class="num">800</span>,<span class="num">400</span>); s=<span class="str">"DARK  "</span>; a=<span class="str">"LIGHTS ON!"</span>; }
+  <span class="kw">else if</span>(light&lt;=dimT){ <span class="fn">digitalWrite</span>(LED_Y,HIGH); s=<span class="str">"DIM   "</span>; a=<span class="str">"Check light"</span>; }
+  <span class="kw">else</span>{ <span class="fn">digitalWrite</span>(LED_G,HIGH); s=<span class="str">"BRIGHT"</span>; a=<span class="str">"Lights OK  "</span>; }
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"Light:"</span>); lcd.<span class="fn">print</span>(light); lcd.<span class="fn">print</span>(<span class="str">"% "</span>); lcd.<span class="fn">print</span>(s);
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>); lcd.<span class="fn">print</span>(a); <span class="fn">delay</span>(<span class="num">400</span>);
+}</pre>
+          </div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section id="simulation" class="sim-section">
+  <div class="container">
+    <p class="section-tag reveal">Wokwi Simulator</p>
+    <h2 class="section-title reveal">Run it in your browser</h2>
+    <p class="section-desc reveal">Click any tab to load the live simulation — all 6 projects run directly in your browser!</p>
+
+    <div class="sim-tabs reveal">
+      <button class="sim-tab active" onclick="showSim(0)">🚨 Task 1</button>
+      <button class="sim-tab" onclick="showSim(1)">💊 Task 2</button>
+      <button class="sim-tab" onclick="showSim(2)">🌡️ Task 3</button>
+      <button class="sim-tab" onclick="showSim(3)">🚨 Task 4</button>
+      <button class="sim-tab" onclick="showSim(4)">🖥️ Task 5</button>
+      <button class="sim-tab" onclick="showSim(5)">💡 Task 6</button>
+    </div>
+
+    <div class="sim-frame-wrap reveal">
+      <div class="sim-frame-bar">
+        <div class="dot" style="background:#ff5f57"></div>
+        <div class="dot" style="background:#ffbd2e"></div>
+        <div class="dot" style="background:#28ca41"></div>
+        <span class="sim-url" id="sim-url-bar">wokwi.com/projects/458856748850198529</span>
+      </div>
+      <div id="sim-panel-0"><iframe class="sim-iframe" src="https://wokwi.com/projects/458856748850198529" allowfullscreen></iframe></div>
+      <div id="sim-panel-1" style="display:none"><iframe class="sim-iframe" src="https://wokwi.com/projects/458856708940336129" allowfullscreen></iframe></div>
+      <div id="sim-panel-2" style="display:none"><iframe class="sim-iframe" src="https://wokwi.com/projects/458856836819450881" allowfullscreen></iframe></div>
+      <div id="sim-panel-3" style="display:none"><iframe class="sim-iframe" src="https://wokwi.com/projects/458856886092049409" allowfullscreen></iframe></div>
+      <div id="sim-panel-4" style="display:none"><iframe class="sim-iframe" src="https://wokwi.com/projects/459011510245670913" allowfullscreen></iframe></div>
+      <div id="sim-panel-5" style="display:none"><iframe class="sim-iframe" src="https://wokwi.com/projects/459587743579624449" allowfullscreen></iframe></div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;" class="reveal">
+      <a href="https://wokwi.com/projects/458856748850198529" target="_blank" class="open-wokwi-btn">🚨 Task 1 ↗</a>
+      <a href="https://wokwi.com/projects/458856708940336129" target="_blank" class="open-wokwi-btn">💊 Task 2 ↗</a>
+      <a href="https://wokwi.com/projects/458856836819450881" target="_blank" class="open-wokwi-btn">🌡️ Task 3 ↗</a>
+      <a href="https://wokwi.com/projects/458856886092049409" target="_blank" class="open-wokwi-btn">🚨 Task 4 ↗</a>
+      <a href="https://wokwi.com/projects/459011510245670913" target="_blank" class="open-wokwi-btn">🖥️ Task 5 ↗</a>
+      <a href="https://wokwi.com/projects/459587743579624449" target="_blank" class="open-wokwi-btn">💡 Task 6 ↗</a>
+    </div>
+
+    <div style="margin-top:40px;padding:28px 32px;background:var(--bg3);border-radius:12px;border:1px solid var(--border)" class="reveal">
+      <div class="info-label" style="margin-bottom:16px">How to use Wokwi</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--mono);font-size:13px;color:var(--accent1);font-weight:700;flex-shrink:0">01</span><span style="font-size:13px;color:var(--muted)">Go to wokwi.com → New Project → Arduino Uno</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--mono);font-size:13px;color:var(--accent1);font-weight:700;flex-shrink:0">02</span><span style="font-size:13px;color:var(--muted)">Click diagram.json tab and paste the JSON code</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--mono);font-size:13px;color:var(--accent1);font-weight:700;flex-shrink:0">03</span><span style="font-size:13px;color:var(--muted)">Click sketch.ino and paste the Arduino code</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:var(--mono);font-size:13px;color:var(--accent1);font-weight:700;flex-shrink:0">04</span><span style="font-size:13px;color:var(--muted)">Press ▶ Start — your circuit runs instantly!</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Hospital Room Monitoring System &nbsp;·&nbsp; Built with ⚡ Arduino Uno &nbsp;·&nbsp; 6 Tasks Complete</p>
+  <p style="margin-top:8px">Simulated on <a href="https://wokwi.com" target="_blank">Wokwi</a> &nbsp;·&nbsp; Hosted on <a href="https://github.com" target="_blank">GitHub Pages</a> &nbsp;·&nbsp; by jinosojan</p>
+</footer>
+
+<script>
+  function toggleTask(id) {
+    const block = document.getElementById(id);
+    const isOpen = block.classList.contains('open');
+    document.querySelectorAll('.task-block').forEach(b => b.classList.remove('open'));
+    if (!isOpen) block.classList.add('open');
+  }
+
+  function copyCode(id) {
+    const pre = document.getElementById(id);
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const btn = pre.previousElementSibling.querySelector('.copy-btn');
+      btn.textContent = 'copied!';
+      btn.style.color = 'var(--accent4)';
+      btn.style.borderColor = 'var(--accent4)';
+      setTimeout(() => { btn.textContent = 'copy'; btn.style.color = ''; btn.style.borderColor = ''; }, 2000);
+    });
+  }
+
+  const simLabels = [
+    'wokwi.com/projects/458856748850198529 — Task 1: Hospital Bed Patient Call System',
+    'wokwi.com/projects/458856708940336129 — Task 2: Medicine Drip Rate Controller',
+    'wokwi.com/projects/458856836819450881 — Task 3: Patient Room Temperature Control',
+    'wokwi.com/projects/458856886092049409 — Task 4: Emergency Room Alarm System',
+    'wokwi.com/projects/459011510245670913 — Task 5: Patient Vital Signs Display',
+    'wokwi.com/projects/459587743579624449 — Task 6: Room Light & Occupancy Sensor',
+  ];
+
+  function showSim(idx) {
+    document.querySelectorAll('.sim-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('[id^="sim-panel-"]').forEach((p,i) => p.style.display = i === idx ? 'block' : 'none');
+    document.getElementById('sim-url-bar').textContent = simLabels[idx];
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
